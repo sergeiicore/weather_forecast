@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Почасовой прогноз температуры на неделю.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // SharedPreferences stores strings as JSON under the flutter. prefix.
+    try {
+      const mode = JSON.parse(localStorage.getItem('flutter.theme'));
+      if (mode === 'dark' || mode === 'light') {
+        document.documentElement.style.colorScheme = mode;
+      }
+    } catch {
+      // Keep the system theme if storage is unavailable.
+    }
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0;
+      --fill: light-dark(rgb(25 35 45 / 19%), rgb(255 255 255 / 19%));
+      background: radial-gradient(ellipse, light-dark(#fff, #282828), light-dark(#e9edf1, #050505));
+    }
+    #startup {
+      height: 100dvh; padding: 3.5vh 6vw; box-sizing: border-box;
+      display: grid; grid-template-columns: 29% 42% 29%;
+      grid-template-rows: 48px minmax(325px, 1fr) 152px 48px;
+      place-items: center; mask-image: linear-gradient(95deg, #0006 25%, #000 50%, #0006 75%);
+      mask-size: 300% 100%;
+      animation: shimmer 1.5s linear infinite;
+    }
+    #startup i { display: block; border-radius: 100px; background: var(--fill); }
+    .place, .hours, .time { grid-column: 1 / -1; }
+    .place { width: 148px; height: 14px; }
+    .summary { width: min(25vw,390px); justify-self: start; }
+    .summary i:first-child { width: 76%; aspect-ratio: 2; }
+    .summary i:nth-child(2) { height: 1.6em; margin: 12% 0 23%; }
+    .summary i:last-child { height: 1em; width: 40%; box-shadow: min(14vw,220px) 0 var(--fill); }
+    #startup .picture { width: min(80%,330px,44vh); aspect-ratio: 1; border-radius: 50%; }
+    .days {
+      justify-self: end; width: min(100%, 294px); height: min(82%,470px);
+      border: 1px solid var(--fill); border-radius: 24px;
+      display: flex; justify-content: space-around; align-items: center; flex-direction: column;
+    }
+    .days i { height: 13px; width: 62%; }
+    .hours { width: 100%; height: 2px; background: var(--fill); display:flex; justify-content:space-around; }
+    .hours i { width: 34px; height: 14px; margin-top:-39px; box-shadow: 0 68px var(--fill); }
+    .time { width: 150px; height: 10px; }
+    @media (max-width: 818px) {
+      #startup { grid-template-columns: 1fr 1fr; grid-template-rows: 68px minmax(300px,1fr) 108px 146px 48px; }
+      .days { width: 100%; height: 96px; grid-column: 1 / -1; flex-direction: row; }
+      .days i { width: 21px; height: 21px; }
+      .summary { width: 178px; justify-self: center; }
+      .summary i:last-child { box-shadow: 100px 0 var(--fill); }
+    }
+    @media (max-width: 568px) {
+      #startup { grid-template-columns: 1fr; grid-template-rows: 68px minmax(166px,5fr) minmax(134px,4fr) 108px 146px 48px; }
+      #startup .picture { grid-row: 2; width: auto; height: min(75%,330px); }
+      .summary { margin-right: 28vw; width: min(46vw,178px); }
+      .summary i:nth-child(2) { margin-bottom: 0; }
+      .summary i:last-child { margin: -4em 0 3em 118%; box-shadow: 0 46px var(--fill); }
+      .hours i:nth-child(n+6) { display:none; }
+    }
+    @media (min-width: 819px) { #startup .picture { transform: translateX(-2.03vw); } }
+    @keyframes shimmer { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+    @media (prefers-reduced-motion: reduce) { #startup { animation: none; mask-image: none; } }
+  </style>
+  <link rel="icon" type="image/png" href="weather.png">
+  <title>Погода на неделю</title>
+</head>
+<body>
+  <div id="startup" role="status" aria-label="Погода на неделю" aria-busy="true">
+    <i class="place"></i>
+    <div class="summary"><i></i><i></i><i></i></div>
+    <i class="picture"></i>
+    <div class="days"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hours"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <i class="time"></i>
+  </div>
+  <script>window.addEventListener('flutter-first-frame', () => document.getElementById('startup')?.remove());</script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
